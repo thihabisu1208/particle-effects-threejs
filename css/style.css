@@ -1,0 +1,163 @@
+/* Global reset for consistent styling across browsers */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Body setup - full screen black background */
+body {
+	overflow: hidden; /* Hide scrollbars */
+	background: #000;
+	font-family: "Arial", sans-serif;
+}
+
+/* WebGL canvas - fills entire viewport */
+#webgl {
+	position: fixed;
+	top: 0;
+	left: 0;
+	outline: none; /* Remove focus outline */
+}
+
+/* Loading overlay - covers entire screen during initialization */
+#loading-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: #000;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 1000;
+	transition: opacity 0.5s ease; /* Smooth fade out */
+}
+
+/* Loading content container */
+.loading-content {
+	text-align: center;
+	color: white;
+}
+
+.loading-content h1 {
+	font-size: 2rem;
+	margin-bottom: 30px;
+	background: linear-gradient(45deg, #ff6030, #1b3984);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+/* Progress bar container */
+.progress-container {
+	width: 300px;
+	height: 4px;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 2px;
+	overflow: hidden;
+	margin: 0 auto 20px;
+}
+
+/* Progress bar fill - animates width as loading progresses */
+.progress-bar {
+	width: 0%;
+	height: 100%;
+	background: linear-gradient(90deg, #ff6030, #1b3984);
+	transition: width 0.3s ease;
+}
+
+/* Progress text display */
+.progress-text {
+	font-size: 0.9rem;
+	color: rgba(255, 255, 255, 0.7);
+}
+
+/* Effect selector buttons - top center of screen */
+#effect-selector {
+	position: fixed;
+	top: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	gap: 10px;
+	z-index: 100;
+}
+
+/* Individual effect button styling */
+#effect-selector button {
+	padding: 12px 24px;
+	background: rgba(255, 255, 255, 0.1);
+	border: 2px solid rgba(255, 255, 255, 0.3);
+	color: white;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: bold;
+	border-radius: 8px;
+	transition: all 0.3s ease;
+	backdrop-filter: blur(10px); /* Frosted glass effect */
+}
+
+/* Button hover state */
+#effect-selector button:hover {
+	background: rgba(255, 255, 255, 0.2);
+	border-color: rgba(255, 255, 255, 0.5);
+	transform: translateY(-2px);
+}
+
+/* Active button state - currently selected effect */
+#effect-selector button.active {
+	background: rgba(100, 200, 255, 0.3);
+	border-color: rgba(100, 200, 255, 0.8);
+}
+
+/* Performance information display - bottom left corner */
+#performance-info {
+	position: fixed;
+	bottom: 20px;
+	left: 20px;
+	background: rgba(0, 0, 0, 0.7);
+	color: white;
+	padding: 15px;
+	border-radius: 8px;
+	font-size: 12px;
+	font-family: monospace;
+	backdrop-filter: blur(10px);
+	z-index: 100;
+}
+
+#performance-info p {
+	margin: 5px 0;
+}
+
+#performance-info span {
+	color: #4ecdc4;
+	font-weight: bold;
+}
+
+/* Responsive adjustments for mobile devices */
+@media (max-width: 768px) {
+	#effect-selector {
+		top: 10px;
+		gap: 5px;
+	}
+
+	#effect-selector button {
+		padding: 8px 16px;
+		font-size: 12px;
+	}
+
+	.loading-content h1 {
+		font-size: 1.5rem;
+	}
+
+	.progress-container {
+		width: 200px;
+	}
+
+	#performance-info {
+		font-size: 10px;
+		padding: 10px;
+	}
+}

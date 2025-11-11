@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Particle Effects Showcase</title>
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body>
+		<!-- Main WebGL canvas where Three.js renders -->
+		<canvas id="webgl"></canvas>
+
+		<!-- Loading overlay - shown during initialization -->
+		<div id="loading-overlay">
+			<div class="loading-content">
+				<h1>Particle Effects Showcase</h1>
+				<div class="progress-container">
+					<div class="progress-bar" id="progress-bar"></div>
+				</div>
+				<p class="progress-text" id="progress-text">Loading... 0%</p>
+			</div>
+		</div>
+
+		<!-- Effect selector buttons - switch between different particle effects -->
+		<div id="effect-selector">
+			<button data-effect="galaxy" class="active">Galaxy</button>
+			<button data-effect="fireworks">Fireworks</button>
+			<button data-effect="morphing">Morphing</button>
+		</div>
+
+		<!-- Performance info display -->
+		<div id="performance-info">
+			<p>Quality: <span id="quality-level">High</span></p>
+			<p>FPS: <span id="fps-counter">60</span></p>
+		</div>
+
+		<!-- Three.js library -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+		<!-- OrbitControls - must be loaded separately -->
+		<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+		<!-- dat.GUI for parameter controls -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.7/dat.gui.min.js"></script>
+
+		<!-- Stats.js for FPS monitoring - FIXED VERSION -->
+		<script src="https://mrdoob.github.io/stats.js/build/stats.min.js"></script>
+
+		<!-- SimplexNoise for organic particle movement -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.4.0/simplex-noise.min.js"></script>
+
+		<!-- Our application scripts - order matters! -->
+		<script src="js/config/constants.js"></script>
+		<script src="js/utils/textureGenerator.js"></script>
+		<script src="js/utils/performance.js"></script>
+		<script src="js/utils/loader.js"></script>
+		<script src="js/utils/sceneSetup.js"></script>
+		<script src="js/particles/galaxy.js"></script>
+		<script src="js/particles/fireworks.js"></script>
+		<script src="js/particles/morphing.js"></script>
+		<script src="js/utils/controls.js"></script>
+		<script src="js/main.js"></script>
+	</body>
+</html>
